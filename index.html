@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>flonova — AI Academy & Chuyển n8n AI</title>
+  <meta name="description" content="flonova: học & triển khai AI workflow, tự động hóa với n8n." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d12; --card:#11141b; --muted:#171a22; --text:#e8ecf1; --sub:#a6b0c3;
+      --brand:#7c5cff; --brand-2:#24e1a3; --hint:#8a94a7; --outline:#232838;
+      --ok:#2ecc71; --danger:#ff6b6b; --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --container:clamp(16px, 4vw, 40px);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+      background:radial-gradient(1200px 600px at 20% -10%, #1b1f2d 0%, #0b0d12 55%) no-repeat, var(--bg);
+      color:var(--text);letter-spacing:.1px;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+    .container{max-width:min(1120px, 100% - 2*var(--container));margin-inline:auto;padding-inline:var(--container)}
+    .btn{
+      display:inline-flex;align-items:center;gap:.625rem;background:linear-gradient(135deg,var(--brand),#5a34ff);
+      color:#fff;border:none;border-radius:999px;padding:.9rem 1.1rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);
+      transition:transform .12s ease, box-shadow .12s ease, opacity .2s;
+      touch-action:manipulation;
+    }
+    .btn.secondary{background:transparent;border:1px solid var(--outline);color:var(--text)}
+    .btn:active{transform:translateY(1px)}
+    .badge{
+      display:inline-flex;gap:.5rem;align-items:center;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.35);
+      color:#d7d0ff;font-weight:600;border-radius:999px;padding:.5rem .75rem;font-size:.75rem
+    }
+    header.nav{
+      position:sticky;top:0;backdrop-filter:saturate(1.5) blur(8px);
+      background:rgba(11,13,18,.55);border-bottom:1px solid rgba(255,255,255,.06);z-index:50
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0; gap:.75rem}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+    .logo-mark{
+      inline-size:32px;block-size:32px;border-radius:10px;
+      background:conic-gradient(from 210deg at 50% 50%, var(--brand), var(--brand-2), #3da7ff, var(--brand));
+      box-shadow:0 6px 18px rgba(124,92,255,.5), inset 0 0 16px rgba(255,255,255,.15);
+      flex:0 0 32px;
+    }
+    .nav-links{display:flex;gap:1rem;font-weight:600;color:var(--hint)}
+    .hamburger{display:none; background:transparent;border:1px solid var(--outline);border-radius:10px;padding:.6rem;color:var(--text)}
+    /* Mobile menu */
+    .mobile-menu{
+      display:none;flex-direction:column;gap:.5rem;padding:.6rem;border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mobile-menu a{padding:.7rem .4rem;border-radius:10px}
+    .mobile-menu a:active{background:rgba(255,255,255,.04)}
+    /* Hero */
+    .hero{padding:clamp(48px, 8vw, 80px) 0 24px}
+    .hero-grid{
+      display:grid;gap:clamp(16px, 3vw, 28px);
+      grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+    }
+    .h-title{font-size:clamp(28px, 5.2vw, 52px);line-height:1.05;margin:.5rem 0 .25rem}
+    .h-sub{font-size:clamp(14px, 1.6vw, 18px);color:var(--sub);max-width:64ch}
+    .h-cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+    .strip{display:flex;gap:.5rem;flex-wrap:wrap}
+    .pill{
+      display:inline-flex;gap:.5rem;align-items:center;padding:.5rem .75rem;border-radius:999px;border:1px dashed var(--outline);color:var(--hint);font-weight:600
+    }
+    /* Bento */
+    .bento{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+    .card{background:var(--card);border:1px solid var(--outline);border-radius:var(--radius);padding:clamp(14px, 2vw, 20px);box-shadow:var(--shadow)}
+    .card .muted{color:var(--hint);font-size:.8rem}
+    .section{padding:clamp(40px, 7vw, 64px) 0}
+    .section h2{font-size:clamp(22px, 3.2vw, 34px);margin:0 0 .4rem}
+    .section p.lead{color:var(--sub);margin:0 0 1.2rem}
+    /* Features */
+    .grid-feats{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:clamp(12px, 2.4vw, 18px)}
+    .feature{display:flex;gap:.8rem;align-items:flex-start}
+    .icon{inline-size:40px;block-size:40px;border-radius:12px;background:var(--muted);display:grid;place-items:center;border:1px solid var(--outline);flex:0 0 40px}
+    /* KPIs */
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px, 2vw, 14px)}
+    .kpi{padding:14px;border-radius:14px;background:var(--muted);border:1px solid var(--outline);text-align:center}
+    .kpi .n{font-size:clamp(20px, 3.2vw, 30px);font-weight:800}
+    /* FAQ */
+    .faq{display:grid;gap:.8rem}
+    details{background:var(--muted);border:1px solid var(--outline);padding:14px;border-radius:12px}
+    details summary{cursor:pointer;font-weight:700}
+    footer{padding:32px 0;color:var(--hint);border-top:1px solid var(--outline)}
+    /* Responsive breakpoints */
+    @media (max-width: 1024px){
+      .hero-grid{grid-template-columns:1fr}
+      .bento{grid-template-columns:1fr 1fr}
+      .grid-feats{grid-template-columns:repeat(2,1fr)}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 640px){
+      .nav-links{display:none}
+      .hamburger{display:inline-flex}
+      .bento{grid-template-columns:1fr}
+      .grid-feats{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr 1fr}
+      .h-cta .btn{flex:1 1 auto;justify-content:center}
+      .cta-panel{flex-direction:column;align-items:stretch}
+      .cta-panel .btn{width:100%;justify-content:center}
+      .nav-inner{padding:.7rem 0}
+    }
+    @media (min-width: 1280px){
+      .container{max-width:1180px}
+    }
+    /* Motion reduced */
+    @media (prefers-reduced-motion: reduce){
+      *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>flonova</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#khoa-hoc">Khoá học</a>
+        <a href="#n8n">Chuyển n8n AI</a>
+        <a href="#dang-ky">Đăng ký</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-controls="menu" aria-expanded="false" aria-label="Mở menu">☰</button>
+    </div>
+    <div id="menu" class="mobile-menu container" hidden>
+      <a href="#khoa-hoc">Khoá học</a>
+      <a href="#n8n">Chuyển n8n AI</a>
+      <a href="#dang-ky">Đăng ký</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">🚀 Học & triển khai AI thực chiến</span>
+        <h1 class="h-title">Nâng cấp đội ngũ với <span style="color:var(--brand-2)">AI workflow</span> & tự động hóa cùng <strong>flonova</strong></h1>
+        <p class="h-sub">Từ kiến thức nền tảng đến triển khai thực tế: xây pipeline AI, RAG, agent, và tích hợp n8n để tự động hóa từ marketing, CSKH đến vận hành.</p>
+        <div class="h-cta">
+          <a class="btn" href="#dang-ky">Bắt đầu miễn phí</a>
+          <a class="btn secondary" href="#khoa-hoc">Xem giáo trình</a>
+        </div>
+        <div class="strip" style="margin-top:12px">
+          <span class="pill">⏱️ 4–6 tuần</span>
+          <span class="pill">🧩 RAG, Agentic, LLM Ops</span>
+          <span class="pill">🔗 n8n, API, Webhook</span>
+        </div>
+      </div>
+      <div class="bento" aria-label="Bento highlights">
+        <div class="card">
+          <div class="muted">Tăng trưởng học viên</div>
+          <div id="mini-chart" style="height:160px;margin:8px 0 4px;border-radius:12px;background:linear-gradient(180deg, rgba(124,92,255,.18), rgba(36,225,163,.12));border:1px solid var(--outline)"></div>
+          <div class="muted">+220% trong 6 tháng</div>
+        </div>
+        <div class="card">
+          <div class="muted">Đầu ra</div>
+          <ul class="list" style="margin:10px 0 0;padding-left:18px;color:var(--text)">
+            <li>Setup RAG/Vector DB</li>
+            <li>Build chatbot nội bộ</li>
+            <li>Quy trình tự động hóa n8n</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="muted">Tích hợp phổ biến</div>
+          <div class="strip" style="margin-top:8px">
+            <span class="pill">Notion</span>
+            <span class="pill">Slack</span>
+            <span class="pill">Gmail</span>
+            <span class="pill">Webhook</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="muted">Chứng chỉ hoàn thành</div>
+          <div style="margin-top:8px;display:flex;gap:10px;align-items:center">
+            <div style="inline-size:40px;block-size:40px;border-radius:12px;background:var(--muted);border:1px solid var(--outline);display:grid;place-items:center">🎓</div>
+            <div><strong>flonova Certified</strong><div class="muted">LinkedIn shareable</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="container section" id="kpis">
+    <div class="kpis">
+      <div class="kpi"><div class="n" id="k1">0</div><div class="muted">học viên</div></div>
+      <div class="kpi"><div class="n" id="k2">0</div><div class="muted">doanh nghiệp</div></div>
+      <div class="kpi"><div class="n" id="k3">0</div><div class="muted">tác vụ tự động</div></div>
+      <div class="kpi"><div class="n" id="k4">0</div><div class="muted">% áp dụng</div></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="container section" id="khoa-hoc">
+    <h2>Giáo trình tập trung đầu ra</h2>
+    <p class="lead">Ngắn gọn, thực chiến, có kèm repo & checklist triển khai trong môi trường thật.</p>
+    <div class="grid-feats">
+      <div class="card feature"><div class="icon">🧠</div><div><h3>LLM & Prompting</h3><p class="muted">Design prompt, function calling, tool use, guardrails.</p></div></div>
+      <div class="card feature"><div class="icon">📦</div><div><h3>RAG chuẩn bài</h3><p class="muted">Chunking, embeddings, rerank, eval.</p></div></div>
+      <div class="card feature"><div class="icon">🤖</div><div><h3>Agentic workflow</h3><p class="muted">Planning, multi-tool, phản hồi từng bước.</p></div></div>
+      <div class="card feature"><div class="icon">🔗</div><div><h3>n8n tích hợp</h3><p class="muted">Webhook, API, queue, retry, secrets.</p></div></div>
+      <div class="card feature"><div class="icon">🧪</div><div><h3>Eval & LLM Ops</h3><p class="muted">Quan trắc, feedback loop, dữ liệu huấn luyện.</p></div></div>
+      <div class="card feature"><div class="icon">🛡️</div><div><h3>Bảo mật</h3><p class="muted">PII, RBAC, least privilege.</p></div></div>
+    </div>
+  </section>
+
+  <!-- CHUYỂN n8n AI -->
+  <section class="container section" id="n8n">
+    <div class="card">
+      <div class="cta-panel" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+        <div style="flex:1 1 320px;min-width:260px">
+          <h2>Chuyển n8n AI — từ ý tưởng đến workflow chạy thật</h2>
+          <p class="lead">Template sẵn dùng: inbound webhook ➜ gọi LLM ➜ triage ➜ cập nhật CRM/Notion ➜ gửi phản hồi.</p>
+          <ul class="list" style="margin:0;padding-left:18px">
+            <li>✨ <strong>Agent Dispatch:</strong> định tuyến tác vụ</li>
+            <li>📥 <strong>Webhook Intake:</strong> nhận lead/CSKH từ form, chat, email</li>
+            <li>🧩 <strong>Integrations:</strong> Notion, Slack, Gmail, Google Sheets...</li>
+          </ul>
+          <div class="h-cta" style="margin-top:14px">
+            <a href="#dang-ky" class="btn">Nhận template & hướng dẫn</a>
+            <button class="btn secondary" id="preview-workflow">Xem sơ đồ workflow</button>
+          </div>
+        </div>
+        <div class="card" style="flex:1 1 360px;min-width:260px;background:linear-gradient(180deg, rgba(36,225,163,.12), rgba(124,92,255,.12));">
+          <div class="muted">Minh hoạ luồng n8n</div>
+          <img id="wf-img" alt="Sơ đồ workflow n8n"
+               src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><rect width='100%' height='100%' fill='%2311141b'/><g font-family='Inter' font-size='13' fill='%23e8ecf1' text-anchor='middle'><rect x='40' y='40' width='140' height='60' rx='10' fill='%23171a22' stroke='%23232838'/><text x='110' y='76'>Webhook</text><rect x='240' y='40' width='160' height='60' rx='10' fill='%23171a22' stroke='%23232838'/><text x='320' y='67'>LLM Classifier</text><rect x='460' y='40' width='140' height='60' rx='10' fill='%23171a22' stroke='%23232838'/><text x='530' y='67'>CRM/Notion</text><rect x='240' y='190' width='160' height='60' rx='10' fill='%23171a22' stroke='%23232838'/><text x='320' y='220'>Email/Slack</text><path d='M180 70 L240 70' stroke='%238a94a7' /><path d='M400 70 L460 70' stroke='%238a94a7' /><path d='M320 100 L320 190' stroke='%238a94a7' /></g></svg>" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="container section" id="dang-ky">
+    <div class="card">
+      <div class="cta-panel" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+        <div style="flex:1 1 320px;min-width:260px">
+          <h2>Đăng ký nhận lộ trình & template n8n</h2>
+          <p class="lead">Điền thông tin dưới đây. Chúng tôi sẽ gửi email kèm tài liệu và template n8n để bạn triển khai ngay.</p>
+          <ul class="list" style="margin:0;padding-left:18px">
+            <li>✅ Checklist triển khai</li>
+            <li>✅ Template n8n (Webhook ➜ LLM ➜ CRM/Email)</li>
+            <li>✅ Mẫu đánh giá chất lượng RAG</li>
+          </ul>
+        </div>
+        <form id="lead-form" class="card" style="flex:1 1 360px;min-width:280px;max-width:480px">
+          <label class="muted" for="name">Họ tên</label>
+          <input id="name" name="name" required placeholder="Nguyễn Văn A" style="margin:6px 0 12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--outline);background:var(--muted);color:var(--text)" />
+          <label class="muted" for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="ban@congty.com" style="margin:6px 0 12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--outline);background:var(--muted);color:var(--text)" />
+          <label class="muted" for="company">Công ty (tuỳ chọn)</label>
+          <input id="company" name="company" placeholder="Công ty ABC" style="margin:6px 0 16px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--outline);background:var(--muted);color:var(--text)" />
+          <button class="btn" type="submit">Gửi & nhận tài liệu</button>
+          <div id="form-note" class="muted" style="margin-top:10px">Chúng tôi tôn trọng quyền riêng tư. Có thể hủy bất kỳ lúc nào.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container section">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Khoá này phù hợp với ai?</summary>
+        <div class="muted">Founder, marketer, CS, vận hành muốn áp dụng AI nhanh; dev muốn gom bài bản về RAG/agent & tự động hoá.</div>
+      </details>
+      <details>
+        <summary>Tôi chưa biết n8n có theo được không?</summary>
+        <div class="muted">Có. Phần “Chuyển n8n AI” bắt đầu từ căn bản: cài đặt, webhook, biến môi trường, đến template thực chiến.</div>
+      </details>
+      <details>
+        <summary>Học xong tôi có gì?</summary>
+        <div class="muted">Checklist, template, repo mẫu, và một workflow hoàn chỉnh chạy thật trong doanh nghiệp của bạn.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div class="logo"><span class="logo-mark"></span><span>flonova</span></div>
+      <div>© <span id="year"></span> flonova. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ========= CONFIG =========
+    // THAY đường dẫn webhook của n8n tại đây (vd: https://n8n.yourdomain.com/webhook/lead)
+    const WEBHOOK_URL = "https://your-n8n-webhook.example/webhook/lead";
+
+    // ========= MOBILE NAV =========
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
+    hamburger.addEventListener('click', ()=> {
+      const isOpen = menu.hasAttribute('hidden') ? false : true;
+      menu.toggleAttribute('hidden');
+      hamburger.setAttribute('aria-expanded', String(!isOpen));
+    });
+    // Auto-close when clicking a link
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (!menu.hasAttribute('hidden')) {
+        menu.setAttribute('hidden', '');
+        hamburger.setAttribute('aria-expanded','false');
+      }
+    }));
+
+    // ========= MINI LINE "CHART" (SVG đơn giản, responsive) =========
+    function drawMiniChart(){
+      const el = document.getElementById('mini-chart');
+      const w = el.clientWidth || 300, h = 160;
+      const pts = [20,45,80,120,170,250];
+      const max = Math.max(...pts), pad = 12, step = (w - pad*2) / (pts.length - 1);
+      let d = "";
+      pts.forEach((v,i)=>{
+        const x = pad + step*i;
+        const y = h - pad - (v/max)*(h - pad*2);
+        d += (i===0 ? "M":" L")+x+" "+y;
+      });
+      el.innerHTML = `
+        <svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ tăng trưởng học viên">
+          <defs>
+            <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="rgba(124,92,255,.65)" />
+              <stop offset="100%" stop-color="rgba(36,225,163,.25)" />
+            </linearGradient>
+          </defs>
+          <path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" />
+        </svg>`;
+    }
+    window.addEventListener('resize', drawMiniChart);
+    window.addEventListener('load', drawMiniChart);
+
+    // ========= KPI COUNTERS =========
+    function animateCount(el, to, dur=1000){
+      const start = performance.now(); const from = 0;
+      const step = now => {
+        const t = Math.min(1,(now-start)/dur);
+        el.textContent = Math.round(from + (to-from)*t).toLocaleString('vi-VN');
+        if(t<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    window.addEventListener('load',()=>{
+      animateCount(document.getElementById('k1'), 2400);
+      animateCount(document.getElementById('k2'), 180);
+      animateCount(document.getElementById('k3'), 12500);
+      animateCount(document.getElementById('k4'), 86);
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // ========= FORM SUBMIT to n8n =========
+    const form = document.getElementById('lead-form');
+    const note = document.getElementById('form-note');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        company: form.company.value.trim(),
+        source: 'flonova-landing',
+        timestamp: new Date().toISOString()
+      };
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; note.textContent = "Đang gửi...";
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify(data),
+          mode: 'cors'
+        });
+        if(!res.ok) throw new Error('Bad status ' + res.status);
+        form.reset(); note.style.color = 'var(--ok)';
+        note.textContent = "Đã nhận! Vui lòng kiểm tra email trong ít phút.";
+      } catch (err){
+        // Fallback: x-www-form-urlencoded
+        try {
+          const res2 = await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: {'Content-Type':'application/x-www-form-urlencoded'},
+            body: new URLSearchParams(data).toString()
+          });
+          if(!res2.ok) throw new Error('Bad status ' + res2.status);
+          form.reset(); note.style.color = 'var(--ok)';
+          note.textContent = "Đã nhận! Vui lòng kiểm tra email trong ít phút.";
+        } catch (e2){
+          console.error(e2); note.style.color = 'var(--danger)';
+          note.textContent = "Gửi chưa thành công. Kiểm tra WEBHOOK_URL hoặc CORS của n8n.";
+        }
+      } finally { btn.disabled = false; }
+    });
+
+    // ========= PREVIEW WORKFLOW =========
+    document.getElementById('preview-workflow').addEventListener('click', ()=>{
+      const img = document.getElementById('wf-img');
+      img.style.opacity = .7; setTimeout(()=>{ img.style.opacity = 1; },150);
+    });
+  </script>
+</body>
+</html>
